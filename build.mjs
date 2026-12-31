@@ -11,3 +11,5 @@ const o = { bundle: true, minify: true, format: 'esm', target: 'es2022', legalCo
 await build({ ...o, entryPoints: { app: 'src/ui/app.js' }, outdir: D + 'js', splitting: true, chunkNames: '[name]-[hash]' });
 await build({ ...o, entryPoints: ['src/audio/tts-worker.js'], outfile: D + 'voice.js', format: 'iife' });
 fs.writeFileSync('server/lib/script.mjs', '// src/script.js 의 사본 (build.mjs 가 만든다)\n' + fs.readFileSync('src/script.js', 'utf8'));
+// 고친 파일이 바로 보이도록 주소 뒤에 내용 표시를 붙인다
+const { createHash } = await import('node:crypto'), tag = f => createHash('sha1').update(fs.readFileSync(D + f)).digest('hex').slice(0, 8); fs.writeFileSync(D + 'index.html', fs.readFileSync(D + 'index.html', 'utf8').replace('js/app.js', 'js/app.js?v=' + tag('js/app.js')).replace('"style.css"', `"style.css?v=${tag('style.css')}"`));
