@@ -25,7 +25,7 @@ async function home() {
   const keep = () => { form = { idea: $('#idea').value, people: $('#people')?.value || '', length: +$('[name=len]:checked')?.value || 45, mood: $('[name=mood]:checked')?.value || '' }; ls.set('form', form); }; app.oninput = keep; $('#f').onsubmit = e => e.preventDefault();
   $$('.hints button').forEach(b => b.onclick = () => { $('#idea').value = b.textContent; keep(); $('#idea').focus({ preventScroll: true }); scrollTo({ top: 0, behavior: 'smooth' }); }); $('#go') && ($('#go').onclick = () => { keep(); if (form.idea.trim().length < 4) { toast('어떤 마을인지 표지판에 적어 주세요.'); $('#idea').focus(); return; } compose({ mode: 'new', ...form }); });
   $('#back') && ($('#back').onclick = script); $('#last') && ($('#last').onclick = () => result(last)); $('#resume') && ($('#resume').onclick = () => produce(pend.script, pend.make));
-  maker().then(m => m.able()).then(a => { if (!a.ok && $('#env')) { $('#env').innerHTML = `<div class="warn"><b>이 브라우저에서는 영상을 만들 수 없습니다</b>${esc(a.why)}</div>`; $('#go').disabled = true; } }).catch(() => { });
+  maker().then(m => m.able()).then(a => { if (!a.ok && $('#env') && !location.search.includes('nocheck')) { $('#env').innerHTML = `<div class="warn"><b>이 브라우저에서는 영상을 만들 수 없습니다</b>${esc(a.why)}</div>`; $('#go').disabled = true; } }).catch(() => { });
 }
 const t0 = p => Date.now() - p.at > 6 * 36e5;
 
