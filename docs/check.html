@@ -1,0 +1,8 @@
+<!doctype html><meta charset="utf-8"><title>upload check</title><pre id="o"></pre><script type="module">
+const S='https://in-this-town-server.netlify.app',o=document.getElementById('o'),say=(...a)=>o.textContent+=a.join(' ')+'\n';
+const call=async(p,b,x={})=>{const t=performance.now(),r=await fetch(S+p,{method:x.method||'POST',headers:{...(x.raw?{}:{'content-type':'text/plain'}),...x.headers},body:x.raw||JSON.stringify(b)});const j=await r.text();say(p.replace(/[0-9a-f-]{36}/,'ID'),r.status,j.replace(/"token":"[^"]+"/,'"token":"…"'),Math.round(performance.now()-t)+'ms');try{return JSON.parse(j)}catch{return{}}};
+try{const job=await fetch(S+'/api/job?id=5212e2e8-01d4-4f73-b0f3-295b099642f6').then(r=>r.json());const make=crypto.randomUUID(),device=crypto.randomUUID();const s=await call('/api/start',{device,print:'upload-check-'+device,make,script:job.script});
+const mk=n=>{const u=new Uint8Array(n);for(let i=0;i<n;i+=65536)crypto.getRandomValues(u.subarray(i,Math.min(n,i+65536)));u.set([0,0,0,24,102,116,121,112]);return new Blob([u])};
+await call(`/api/part/${make}/0`,null,{method:'PUT',raw:mk(s.part),headers:{'x-token':s.token}});await call(`/api/part/${make}/1`,null,{method:'PUT',raw:mk(400000),headers:{'x-token':s.token}});await call(`/api/part/${make}/1`,null,{method:'PUT',raw:mk(1000),headers:{'x-token':'wrong'}});
+await call('/api/finish',{make,token:s.token,parts:3,size:1,dur:1,thumb:''});await call('/api/finish',{make,token:s.token,parts:2,size:1,dur:1,thumb:''});await call('/api/start',{device,print:'upload-check-'+device,make:crypto.randomUUID(),script:job.script});}catch(e){say('ERR',e)}say('DONE');
+</script>

@@ -28,7 +28,7 @@ function board(g, w, h, x, y, z, { bg = '#0e6b47', fg = '#ffffff', frame = '#fff
   const p = at(new THREE.Mesh(new THREE.PlaneGeometry(w, h), glowing ? new THREE.MeshBasicMaterial({ map: t, toneMapped: false }) : L('#ffffff', { map: t })), 0, 0, .1); p.receiveShadow = !glowing; b.add(p);
   for (let i = 0; i < posts; i++) b.add(at(box(.18, legs, .18, post, .03), posts === 1 ? 0 : (i ? 1 : -1) * w * .36, -h / 2 - legs / 2 + .05, -.08));
   g.add(b); let last;
-  const draw = s => { if (s === last) return; last = s; b.visible = !!s || (keep && s !== null); t.redraw(c => { c.fillStyle = bg; c.fillRect(0, 0, W, H); if (chalk) { c.fillStyle = 'rgba(255,255,255,.05)'; for (let i = 0; i < 14; i++) c.fillRect(i * 80, 60 + (i * 97) % (H - 120), 200, 26); } else if (!glowing) { c.strokeStyle = fg; c.lineWidth = 14; c.strokeRect(26, 26, W - 52, H - 52); } if (s) fitText(c, s, W / 2, H / 2 + 8, W - 130, H - 110, { color: fg, max: 260 }); }); };
+  const draw = s => { if (s === last) return; last = s; b.visible = !!s || (keep && s !== null); t.redraw(c => { c.fillStyle = bg; c.fillRect(0, 0, W, H); if (chalk) { c.fillStyle = 'rgba(255,255,255,.05)'; for (let i = 0; i < 14; i++) c.fillRect(i * 80, 60 + (i * 97) % (H - 120), 200, 26); } else if (!glowing) { c.strokeStyle = fg; c.lineWidth = 14; c.strokeRect(26, 26, W - 52, H - 52); } if (s) fitText(c, s, W / 2, H / 2 + 8, chalk ? W * .6 : W - 130, H - 110, { color: fg, max: 260 }); }); };
   draw(''); return draw;
 }
 

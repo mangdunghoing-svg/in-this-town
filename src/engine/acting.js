@@ -51,7 +51,7 @@ export const CAM = {
   orbit: (f, c) => { const a = lerp(-.5, .5, c.k), d = wide(f, 9); return { p: [f.cx + S(a) * d, 3.3, f.z + C(a) * d], l: [f.cx, 2.3, f.z], fov: 40 }; },
   push: (f, c) => { const k = ease(c.t / Math.max(1.4, c.T * .8)), d = wide(f, 9.6); return { p: [lerp(f.cx, f.x + .2, k), lerp(3.2, f.y + .1, k), f.z + lerp(d, 4.2, k)], l: [lerp(f.cx, f.x, k), lerp(2.5, f.y - .2, k), f.z], fov: 39 }; },
   pull: (f, c) => { const k = ease(c.t / Math.max(1.4, c.T * .8)); return { p: [lerp(f.x, f.cx, k), lerp(f.y, 4.5, k), lerp(f.z + 3.7, 15.5, k)], l: [lerp(f.x, f.cx, k), lerp(f.y - .1, 3, k), lerp(f.z, -1.5, k)], fov: 39 }; },
-  follow: (f, c) => { const d = wide(f, 9); return { p: [f.mx * .82 + 1.2 * f.side, 2.7, f.z + d], l: [f.mx * .92, 2.2 + (d - 9) * .1, f.z], fov: 39 }; },
+  follow: (f, c) => { const d = wide(f, 9) + (f.w ? 1.7 : 0), q = f.w ? .5 * f.side : 0; return { p: [f.mx * .9 + 1.2 * f.side + q, 2.7, f.z + d], l: [f.mx + q, 2.2 + (d - 9) * .1, f.z], fov: 39 }; },
   shake: (f, c) => { const a = .13 * Math.exp(-c.t * .9) + .035; return { p: [f.x + S(c.t * 61) * a, f.y + .1 + S(c.t * 47 + 1) * a, f.z + 4.9], l: [f.x + S(c.t * 53) * a * .6, f.y - .2, f.z], fov: 38, roll: S(c.t * 39) * a * .16 }; },
 };
 export const CAMS = Object.keys(CAM);
