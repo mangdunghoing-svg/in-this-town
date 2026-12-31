@@ -1,0 +1,10 @@
+[build]
+  publish = "public"
+  command = "echo ready"
+  # 서버 폴더가 바뀌지 않았으면 다시 배포하지 않는다 (배포 크레딧 절약)
+  ignore = "git diff --quiet $CACHED_COMMIT_REF $COMMIT_REF -- ."
+[build.environment]
+  NODE_VERSION = "22"
+[functions]
+  directory = "netlify/functions"
+  node_bundler = "esbuild"
